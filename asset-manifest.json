@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/CurrencyReactApp/static/css/main.e6c13ad2.css",
+    "main.js": "/CurrencyReactApp/static/js/main.50f73386.js",
+    "index.html": "/CurrencyReactApp/index.html",
+    "main.e6c13ad2.css.map": "/CurrencyReactApp/static/css/main.e6c13ad2.css.map",
+    "main.50f73386.js.map": "/CurrencyReactApp/static/js/main.50f73386.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.50f73386.js"
+  ]
+}
