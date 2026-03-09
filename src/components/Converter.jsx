@@ -26,12 +26,24 @@ function Converter({ rates }) {
   const [amount2, setAmount2] = useState(convert(1, currency1, currency2));
 
   const handleAmount1 = (value) => {
+    if (value === "") {
+      setAmount1("");
+      setAmount2("");
+      return;
+    }
+
     const val = Number(value);
     setAmount1(val);
     setAmount2(convert(val, currency1, currency2));
   };
 
   const handleAmount2 = (value) => {
+    if (value === "") {
+      setAmount1("");
+      setAmount2("");
+      return;
+    }
+
     const val = Number(value);
     setAmount2(val);
     setAmount1(convert(val, currency2, currency1));
