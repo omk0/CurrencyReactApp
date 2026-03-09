@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import { Container, CircularProgress, Box } from "@mui/material";
+import Header from "./components/Header";
+import Converter from "./components/Converter";
 
 function App() {
+  const [rates, setRates] = useState(null);
+
+  useEffect(() => {
+    fetch("https://open.er-api.com/v6/latest/UAH")
+      .then((res) => res.json())
+      .then((data) => {
+        setRates(data.rates);
+      });
+  }, []);
+
+  if (!rates) {
+    return (
+      <Box display="flex" justifyContent="center" mt={10}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container maxWidth="sm">
+      <Header rates={rates} />
+      <Converter rates={rates} />
+    </Container>
   );
 }
 
